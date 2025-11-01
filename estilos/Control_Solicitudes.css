@@ -1,0 +1,1186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== BOTÓN HAMBURGUESA ===== */
+.boton-hamburguesa {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 45px;
+    height: 45px;
+    background-color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1001;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.boton-hamburguesa:hover {
+    background-color: #f5f5f5;
+}
+
+.linea-hamburguesa {
+    width: 22px;
+    height: 2px;
+    background-color: #1a6b8a;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.boton-hamburguesa.activo .linea-hamburguesa:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.boton-hamburguesa.activo .linea-hamburguesa:nth-child(2) {
+    opacity: 0;
+}
+
+.boton-hamburguesa.activo .linea-hamburguesa:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===== OVERLAY ===== */
+.overlay-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    display: none;
+}
+
+.overlay-menu.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== MENÚ LATERAL ===== */
+.menu-lateral {
+    width: 260px;
+    background: linear-gradient(135deg, #0a5c7a 0%, #1a8caa 100%);
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-lateral.abierto {
+    transform: translateX(0);
+}
+
+.contenedor-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.item-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background-color 0.3s ease;
+}
+
+.item-menu:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.item-menu.activo {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-left: 3px solid white;
+}
+
+.icono-menu {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+.contenido-principal {
+    margin-left: 260px;
+    flex: 1;
+    padding: 30px;
+    width: calc(100% - 260px);
+    max-width: 100%;
+}
+
+/* ===== ENCABEZADO ===== */
+.seccion-encabezado {
+    margin-bottom: 30px;
+}
+
+.titulo-pagina {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+}
+
+.subtitulo-pagina {
+    font-size: 15px;
+    color: #666;
+}
+
+/* ===== ESTADÍSTICAS DE CITAS ===== */
+.seccion-estadisticas-citas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.tarjeta-estadistica-cita {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-estadistica-cita:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.label-estadistica-cita {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.numero-estadistica-cita {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.icono-estadistica-cita {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icono-estadistica-cita svg {
+    width: 28px;
+    height: 28px;
+}
+
+.icono-total-citas {
+    background-color: #dbeafe;
+}
+
+.icono-total-citas svg {
+    stroke: #1e40af;
+}
+
+.icono-pendientes {
+    background-color: #fef3c7;
+}
+
+.icono-pendientes svg {
+    stroke: #d97706;
+}
+
+.icono-confirmadas {
+    background-color: #d1fae5;
+}
+
+.icono-confirmadas svg {
+    stroke: #059669;
+}
+
+.icono-reagendadas {
+    background-color: #fed7aa;
+}
+
+.icono-reagendadas svg {
+    stroke: #ea580c;
+}
+
+/* ===== SECCIÓN TABLA ===== */
+.seccion-tabla-citas {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* ===== PESTAÑAS TIPO SLIDER ===== */
+.contenedor-pestanas {
+    display: flex;
+    position: relative;
+    background-color: #f9fafb;
+    padding: 8px;
+    gap: 8px;
+}
+
+.pestana {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    background-color: transparent;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.pestana:hover {
+    color: #374151;
+}
+
+.pestana.activa {
+    color: white;
+}
+
+/* Indicador deslizante */
+.indicador-pestana {
+    position: absolute;
+    height: calc(100% - 16px);
+    background-color: #0891b2;
+    border-radius: 8px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    top: 8px;
+}
+
+/* Colores específicos para cada pestaña cuando está activa */
+.contenedor-pestanas[data-activa="todas"] .indicador-pestana {
+    background-color: #0891b2;
+}
+
+.contenedor-pestanas[data-activa="pendiente"] .indicador-pestana {
+    background-color: #f59e0b;
+}
+
+.contenedor-pestanas[data-activa="aceptada"] .indicador-pestana {
+    background-color: #10b981;
+}
+
+.contenedor-pestanas[data-activa="rechazada"] .indicador-pestana {
+    background-color: #f97316;
+}
+
+/* ===== TABLA ===== */
+.tabla-contenedor {
+    overflow-x: auto;
+    padding: 25px;
+}
+
+.tabla-citas {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla-citas thead {
+    background-color: #f9f9f9;
+}
+
+.tabla-citas th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.tabla-citas td {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #333;
+}
+
+.tabla-citas tbody tr {
+    transition: all 0.3s ease;
+}
+
+.tabla-citas tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.tabla-citas tbody tr.oculta {
+    display: none;
+}
+
+.badge-estado {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-estado.pendiente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-estado.confirmada {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-estado.reagendada {
+    background-color: #fed7aa;
+    color: #9a3412;
+}
+
+.btn-detalles {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background-color: #f0f9ff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-detalles:hover {
+    background-color: #0891b2;
+}
+
+.btn-detalles svg {
+    width: 18px;
+    height: 18px;
+    stroke: #0891b2;
+}
+
+.btn-detalles:hover svg {
+    stroke: white;
+}
+
+/* ===== BOTONES DE ACCIÓN EN TABLA ===== */
+.botones-accion-tabla {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-aceptar-tabla,
+.btn-rechazar-tabla {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-aceptar-tabla {
+    background-color: #d1fae5;
+}
+
+.btn-aceptar-tabla:hover {
+    background-color: #10b981;
+}
+
+.btn-aceptar-tabla svg {
+    width: 16px;
+    height: 16px;
+    stroke: #059669;
+}
+
+.btn-aceptar-tabla:hover svg {
+    stroke: white;
+}
+
+.btn-rechazar-tabla {
+    background-color: #fee2e2;
+}
+
+.btn-rechazar-tabla:hover {
+    background-color: #ef4444;
+}
+
+.btn-rechazar-tabla svg {
+    width: 16px;
+    height: 16px;
+    stroke: #dc2626;
+}
+
+.btn-rechazar-tabla:hover svg {
+    stroke: white;
+}
+
+/* ===== PAGINACIÓN ===== */
+.paginacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.info-paginacion {
+    font-size: 14px;
+    color: #666;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tabla-citas tbody tr {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ===== MODAL DE DETALLES ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-detalles-solicitud {
+    background-color: white;
+    border-radius: 16px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.modal-overlay.activo .modal-detalles-solicitud {
+    transform: scale(1);
+}
+
+.cerrar-modal-detalles {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.1);
+    color: #666;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.cerrar-modal-detalles:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+    transform: scale(1.1);
+}
+
+.modal-header-detalles {
+    background: linear-gradient(135deg, #0a5c7a 0%, #1a8caa 100%);
+    padding: 25px 30px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.titulo-modal-detalles {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.badge-estado-modal {
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-estado-modal.pendiente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-estado-modal.confirmada {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-estado-modal.reagendada {
+    background-color: #fed7aa;
+    color: #9a3412;
+}
+
+.modal-contenido-detalles {
+    padding: 30px;
+}
+
+.grupo-info-modal {
+    margin-bottom: 20px;
+}
+
+.label-info-modal {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.valor-info-modal {
+    font-size: 15px;
+    color: #1a1a1a;
+    line-height: 1.6;
+}
+
+.modal-footer-acciones {
+    padding: 20px 30px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.boton-aceptar-modal,
+.boton-rechazar-modal,
+.boton-cerrar-modal {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.boton-aceptar-modal {
+    background-color: #10b981;
+    color: white;
+}
+
+.boton-aceptar-modal:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.boton-rechazar-modal {
+    background-color: #ef4444;
+    color: white;
+}
+
+.boton-rechazar-modal:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.boton-cerrar-modal {
+    background-color: #f0f0f0;
+    color: #666;
+}
+
+.boton-cerrar-modal:hover {
+    background-color: #e0e0e0;
+}
+
+.boton-aceptar-modal svg,
+.boton-rechazar-modal svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ===== MODAL DE CONFIRMACIÓN ===== */
+.modal-confirmacion-contenedor {
+    background-color: white;
+    border-radius: 16px;
+    max-width: 480px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-overlay.activo .modal-confirmacion-contenedor {
+    transform: scale(1);
+}
+
+.modal-confirmacion-header {
+    padding: 20px 20px 15px;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.icono-confirmacion {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.icono-confirmacion svg {
+    width: 28px;
+    height: 28px;
+    stroke: white;
+    stroke-width: 2.5;
+}
+
+.icono-confirmacion.icono-aceptar {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+}
+
+.icono-confirmacion.icono-rechazar {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+}
+
+.titulo-confirmacion {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 0;
+}
+
+.cerrar-modal-confirmacion {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #666;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cerrar-modal-confirmacion:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    transform: scale(1.1);
+}
+
+.modal-confirmacion-body {
+    padding: 20px;
+}
+
+.info-cliente-confirmacion {
+    background-color: #f9fafb;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.info-item-confirmacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.info-item-confirmacion:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.label-info-confirmacion {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+}
+
+.valor-info-confirmacion {
+    font-size: 13px;
+    color: #1a1a1a;
+    font-weight: 500;
+    text-align: right;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.valor-info-confirmacion.tipo-asesoria {
+    background-color: #dbeafe;
+    color: #1e40af;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.grupo-notas-admin {
+    margin-top: 15px;
+}
+
+.label-notas-admin {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.textarea-notas-admin {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 70px;
+    max-height: 120px;
+    transition: all 0.3s ease;
+}
+
+.textarea-notas-admin:focus {
+    outline: none;
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+}
+
+.modal-confirmacion-footer {
+    padding: 15px 20px;
+    background-color: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.btn-cancelar-confirmacion,
+.btn-confirmar-accion {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancelar-confirmacion {
+    background-color: white;
+    color: #666;
+    border: 2px solid #e5e7eb;
+}
+
+.btn-cancelar-confirmacion:hover {
+    background-color: #f9fafb;
+    border-color: #d1d5db;
+}
+
+.btn-confirmar-accion.btn-aceptar-confirmacion {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.btn-confirmar-accion.btn-aceptar-confirmacion:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btn-confirmar-accion.btn-rechazar-confirmacion {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.btn-confirmar-accion.btn-rechazar-confirmacion:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* ===== MENSAJE DESTACADO DEL CLIENTE ===== */
+.grupo-mensaje-destacado {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-left: 4px solid #f59e0b;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.mensaje-cliente-destacado {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 15px;
+    color: #1a1a1a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .seccion-estadisticas-citas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .boton-hamburguesa {
+        display: flex;
+    }
+    
+    .overlay-menu {
+        display: block;
+    }
+    
+    .menu-lateral {
+        transform: translateX(-100%);
+        padding: 80px 0 20px 0;
+    }
+    
+    .menu-lateral.abierto {
+        transform: translateX(0);
+    }
+    
+    .contenido-principal {
+        margin-left: 0;
+        width: 100%;
+        padding: 70px 15px 20px 15px;
+    }
+    
+    .seccion-estadisticas-citas {
+        grid-template-columns: 1fr;
+    }
+    
+    .contenedor-pestanas {
+        flex-wrap: wrap;
+    }
+    
+    .pestana {
+        flex: 1 1 calc(50% - 4px);
+        min-width: calc(50% - 4px);
+    }
+    
+    .indicador-pestana {
+        display: none;
+    }
+    
+    .pestana.activa {
+        background-color: #0891b2;
+        color: white;
+    }
+    
+    .pestana.activa[data-filtro="pendiente"] {
+        background-color: #f59e0b;
+    }
+    
+    .pestana.activa[data-filtro="aceptada"] {
+        background-color: #10b981;
+    }
+    
+    .pestana.activa[data-filtro="rechazada"] {
+        background-color: #f97316;
+    }
+    
+    /* Modal de confirmación responsive */
+    .modal-confirmacion-contenedor {
+        max-width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .modal-confirmacion-header {
+        padding: 15px 15px 12px;
+    }
+    
+    .icono-confirmacion {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+    }
+    
+    .icono-confirmacion svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .titulo-confirmacion {
+        font-size: 18px;
+    }
+    
+    .modal-confirmacion-body {
+        padding: 15px;
+    }
+    
+    .info-cliente-confirmacion {
+        padding: 12px;
+    }
+    
+    .info-item-confirmacion {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 8px 0;
+    }
+    
+    .valor-info-confirmacion {
+        text-align: left;
+        max-width: 100%;
+        white-space: normal;
+    }
+    
+    .modal-confirmacion-footer {
+        padding: 12px 15px;
+        flex-direction: column;
+    }
+    
+    .btn-cancelar-confirmacion,
+    .btn-confirmar-accion {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .contenido-principal {
+        padding: 65px 10px 15px 10px;
+    }
+    
+    .titulo-pagina {
+        font-size: 24px;
+    }
+    
+    .tabla-contenedor {
+        overflow-x: scroll;
+        padding: 15px;
+    }
+    
+    .tabla-citas {
+        min-width: 1100px;
+    }
+    
+    .botones-accion-tabla {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .btn-aceptar-tabla,
+    .btn-rechazar-tabla {
+        width: 28px;
+        height: 28px;
+    }
+    
+    /* Modal de confirmación - pantallas muy pequeñas */
+    .modal-confirmacion-contenedor {
+        max-width: 98%;
+        width: 98%;
+    }
+    
+    .modal-confirmacion-header {
+        padding: 12px;
+    }
+    
+    .icono-confirmacion {
+        width: 45px;
+        height: 45px;
+        margin-bottom: 8px;
+    }
+    
+    .icono-confirmacion svg {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .titulo-confirmacion {
+        font-size: 16px;
+    }
+    
+    .cerrar-modal-confirmacion {
+        width: 26px;
+        height: 26px;
+        font-size: 16px;
+        top: 8px;
+        right: 8px;
+    }
+    
+    .modal-confirmacion-body {
+        padding: 12px;
+    }
+    
+    .info-cliente-confirmacion {
+        padding: 10px;
+        margin-bottom: 12px;
+    }
+    
+    .label-info-confirmacion {
+        font-size: 11px;
+    }
+    
+    .valor-info-confirmacion {
+        font-size: 12px;
+    }
+    
+    .valor-info-confirmacion.tipo-asesoria {
+        font-size: 11px;
+        padding: 2px 8px;
+    }
+    
+    .label-notas-admin {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+    
+    .textarea-notas-admin {
+        font-size: 12px;
+        padding: 8px 10px;
+        min-height: 60px;
+    }
+    
+    .modal-confirmacion-footer {
+        padding: 10px 12px;
+    }
+    
+    .btn-cancelar-confirmacion,
+    .btn-confirmar-accion {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+    
+    /* Modal de detalles responsive */
+    .modal-detalles-solicitud {
+        max-width: 98%;
+        width: 98%;
+    }
+    
+    .modal-header-detalles {
+        padding: 15px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .titulo-modal-detalles {
+        font-size: 18px;
+    }
+    
+    .modal-contenido-detalles {
+        padding: 15px;
+    }
+    
+    .grupo-info-modal {
+        margin-bottom: 15px;
+    }
+    
+    .label-info-modal {
+        font-size: 11px;
+    }
+    
+    .valor-info-modal {
+        font-size: 13px;
+    }
+    
+    .grupo-mensaje-destacado {
+        padding: 15px;
+        margin: 15px 0;
+    }
+    
+    .mensaje-cliente-destacado {
+        padding: 12px;
+        font-size: 13px;
+    }
+    
+    .modal-footer-acciones {
+        padding: 12px 15px;
+        flex-direction: column;
+    }
+    
+    .boton-aceptar-modal,
+    .boton-rechazar-modal,
+    .boton-cerrar-modal {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+}
