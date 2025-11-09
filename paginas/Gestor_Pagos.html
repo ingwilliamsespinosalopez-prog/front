@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Pagos - AgendaPro</title>
+    <link rel="stylesheet" href="../estilos/Gestor_Pagos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="../js/Gestor_Pagos.js" defer></script>
+</head>
+<body>
+    <!-- Botón hamburguesa - Solo visible en móvil -->
+    <button class="boton-hamburguesa" id="boton-menu" aria-label="Abrir menú">
+        <span class="linea-hamburguesa"></span>
+        <span class="linea-hamburguesa"></span>
+        <span class="linea-hamburguesa"></span>
+    </button>
+
+    <!-- Overlay oscuro - Solo para móvil -->
+    <div class="overlay-menu" id="overlay-menu"></div>
+
+    <!-- Menú lateral - Siempre visible en desktop -->
+    <aside class="menu-lateral" id="menu-lateral">
+        <div class="contenedor-menu">
+            <a href="#" class="item-menu">
+                <img src="../src/Logo_Sin_Fondo.png" alt="Agenda" class="icono-menu">
+                <span>AgendaPro</span>
+            </a>
+            
+            <a href="../paginas/Perfil_Administrador.html" class="item-menu">
+                <img src="../src/Perfil.png" alt="Perfil" class="icono-menu">
+                <span>Perfil</span>
+            </a>
+            
+            <a href="../paginas/Control_Usarios.html" class="item-menu">
+                <img src="../src/Contadores.png" alt="Usuarios" class="icono-menu">
+                <span>Control de usuarios</span>
+            </a>
+            
+            <a href="../paginas/Blog_Admin.html" class="item-menu">
+                <img src="../src/Talleres.png" alt="Blog" class="icono-menu">
+                <span>blog</span>
+            </a>
+            
+            <a href="../paginas/Gestor_Pagos.html" class="item-menu activo">
+                <img src="../src/Pagos.png" alt="Pagos" class="icono-menu">
+                <span>Gestor de pagos</span>
+            </a>
+            
+            <a href="../paginas/Control_Solicitudes.html" class="item-menu">
+                <img src="../src/Solicitudes.png" alt="Solicitudes" class="icono-menu">
+                <span>Control de solicitudes</span>
+            </a>
+            
+            <a href="../paginas/Historial_Asesorias.html" class="item-menu">
+                <img src="../src/Historial.png" alt="Historial" class="icono-menu">
+                <span>Historial de asesorías</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="contenido-principal">
+        <!-- Encabezado -->
+        <section class="seccion-encabezado">
+            <div>
+                <h1 class="titulo-pagina">Gestor de pagos</h1>
+                <p class="subtitulo-pagina">Administra y da seguimiento a todos los pagos</p>
+            </div>
+        </section>
+
+        <!-- Tarjetas de estadísticas -->
+        <section class="seccion-estadisticas-pagos">
+            <div class="tarjeta-estadistica-pago">
+                <div class="info-estadistica-pago">
+                    <p class="label-estadistica-pago">Total Cobrado</p>
+                    <p class="numero-estadistica-pago" id="total-cobrado">$5,000</p>
+                </div>
+                <div class="icono-estadistica-pago icono-total-cobrado">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="tarjeta-estadistica-pago">
+                <div class="info-estadistica-pago">
+                    <p class="label-estadistica-pago">Pagadas</p>
+                    <p class="numero-estadistica-pago" id="pagadas">1</p>
+                </div>
+                <div class="icono-estadistica-pago icono-pagadas">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="tarjeta-estadistica-pago">
+                <div class="info-estadistica-pago">
+                    <p class="label-estadistica-pago">En Proceso</p>
+                    <p class="numero-estadistica-pago" id="en-proceso">3</p>
+                </div>
+                <div class="icono-estadistica-pago icono-proceso">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="tarjeta-estadistica-pago">
+                <div class="info-estadistica-pago">
+                    <p class="label-estadistica-pago">Pendientes</p>
+                    <p class="numero-estadistica-pago" id="pendientes">2</p>
+                </div>
+                <div class="icono-estadistica-pago icono-pendientes">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de tabla -->
+        <section class="seccion-tabla-pagos">
+            <div class="controles-tabla-pagos">
+                <div class="buscador-pagos">
+                    <svg class="icono-buscar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" class="input-buscar-pagos" id="input-buscar" placeholder="Buscar...">
+                </div>
+
+                <div class="filtros-pagos">
+                    <select class="filtro-select" id="filtro-estado">
+                        <option value="todos">Todos los Estados</option>
+                        <option value="pagado">Pagado</option>
+                        <option value="en-proceso">En proceso</option>
+                        <option value="pendiente">Pendiente</option>
+                    </select>
+
+                    <select class="filtro-select" id="filtro-servicio">
+                        <option value="todos">Todos los Servicios</option>
+                        <option value="contabilidad-mensual">Contabilidad Mensual</option>
+                        <option value="declaracion-anual">Declaración Anual</option>
+                        <option value="auditoria">Auditoría</option>
+                        <option value="nomina-mensual">Nómina Mensual</option>
+                        <option value="asesoria-fiscal">Asesoría Fiscal</option>
+                    </select>
+                </div>
+
+                <div class="acciones-tabla">
+                    <button class="boton-ordenar" id="btn-ordenar" title="Ordenar por Fecha">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+                        </svg>
+                    </button>
+
+                    <button class="boton-exportar" id="btn-exportar">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Exportar
+                    </button>
+                </div>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-pagos">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Servicio</th>
+                            <th>No. Factura</th>
+                            <th>Fecha Emisión</th>
+                            <th>Hora</th>
+                            <th>Estado</th>
+                            <th>Detalles</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-pagos">
+                        <tr data-estado="pagado" data-servicio="contabilidad-mensual">
+                            <td>Juan diego ramos Altamirano</td>
+                            <td>Contabilidad Mensual</td>
+                            <td>00-1</td>
+                            <td>13/05/2025</td>
+                            <td>10:10 am</td>
+                            <td><span class="badge-estado pagado">Pagado</span></td>
+                            <td>
+                                <button class="btn-detalles" title="Ver detalles">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-estado="en-proceso" data-servicio="declaracion-anual">
+                            <td>Juan diego ramos Altamirano</td>
+                            <td>Declaración Anual</td>
+                            <td>00-2</td>
+                            <td>13/05/2025</td>
+                            <td>10:10 pm</td>
+                            <td><span class="badge-estado en-proceso">En proceso</span></td>
+                            <td>
+                                <button class="btn-detalles" title="Ver detalles">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-estado="pendiente" data-servicio="auditoria">
+                            <td>Juan diego ramos Altamirano</td>
+                            <td>Auditoría</td>
+                            <td>00-3</td>
+                            <td>13/05/2025</td>
+                            <td>10:10 am</td>
+                            <td><span class="badge-estado pendiente">Pendiente</span></td>
+                            <td>
+                                <button class="btn-detalles" title="Ver detalles">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-estado="pendiente" data-servicio="nomina-mensual">
+                            <td>Juan diego ramos Altamirano</td>
+                            <td>Nómina Mensual</td>
+                            <td>00-4</td>
+                            <td>13/05/2025</td>
+                            <td>10:10 am</td>
+                            <td><span class="badge-estado pendiente">Pendiente</span></td>
+                            <td>
+                                <button class="btn-detalles" title="Ver detalles">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-estado="en-proceso" data-servicio="declaracion-anual">
+                            <td>Juan diego ramos Altamirano</td>
+                            <td>Declaración Anual</td>
+                            <td>00-5</td>
+                            <td>13/05/2025</td>
+                            <td>10:10 am</td>
+                            <td><span class="badge-estado en-proceso">En proceso</span></td>
+                            <td>
+                                <button class="btn-detalles" title="Ver detalles">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-estado="en-proceso" data-servicio="asesoria-fiscal">
+                            <td>Juan diego ramos Altamirano</td>
+                            <td>Asesoría Fiscal</td>
+                            <td>00-6</td>
+                            <td>13/05/2025</td>
+                            <td>10:14 am</td>
+                            <td><span class="badge-estado en-proceso">En proceso</span></td>
+                            <td>
+                                <button class="btn-detalles" title="Ver detalles">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="paginacion">
+                <span class="info-paginacion" id="info-paginacion">Mostrando 6 de 6 registros</span>
+                <div class="controles-paginacion">
+                    <button class="btn-pagina" id="btn-anterior" disabled>Anterior</button>
+                    <button class="btn-pagina activo">1</button>
+                    <button class="btn-pagina">2</button>
+                    <button class="btn-pagina">3</button>
+                    <button class="btn-pagina" id="btn-siguiente">Siguiente</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: Confirmar exportación -->
+    <div id="modal-confirmar-exportar" class="modal-overlay">
+        <div class="modal-confirmacion">
+            <div class="modal-icono-info">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+            </div>
+            <h3 class="modal-titulo-confirmacion">¿Exportar datos a Excel?</h3>
+            <p class="modal-mensaje-confirmacion">Se exportarán todos los registros visibles actualmente en la tabla.</p>
+            <div class="botones-confirmacion">
+                <button class="boton-cancelar-modal" id="btn-cancelar-exportar">Cancelar</button>
+                <button class="boton-confirmar-verde" id="btn-confirmar-exportar">Sí, exportar</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
