@@ -80,7 +80,7 @@ body {
 /* ===== MENÚ LATERAL ===== */
 .menu-lateral {
     width: 250px;
-    background: linear-gradient(180deg, #117a8b 0%, #0e5d6b 100%);
+    background: linear-gradient(180deg, #005D89 0%, #005D89 100%);
     position: fixed;
     height: 100vh;
     padding: 0;
@@ -92,7 +92,7 @@ body {
 }
 
 .logo-contenedor {
-    background: linear-gradient(135deg, #0d6979 0%, #0a4f5c 100%);
+    background: linear-gradient(135deg, #005D89 0%, #005D89 100%);
     padding: 25px 20px;
     display: flex;
     flex-direction: column;

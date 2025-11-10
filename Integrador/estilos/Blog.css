@@ -12,7 +12,7 @@ body {
 
 /* ===== NAVBAR ===== */
 .navbar {
-    background: linear-gradient(135deg, #3f8fa3 0%, #4da8be 100%);
+    background: linear-gradient(135deg, #085878 0%, #085878 100%);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 0;

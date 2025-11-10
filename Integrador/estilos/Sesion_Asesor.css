@@ -6,11 +6,11 @@
 
 /* ===== VARIABLES CSS ===== */
 :root {
-    --color-primario: #0a5c7a;
-    --color-secundario: #1a8caa;
+    --color-primario: #005D89;
+    --color-secundario: #005D89;
     --color-acento: #f5a623;
-    --color-boton: #5b5fc7;
-    --color-boton-hover: #7275e2;
+    --color-boton: #5B4DE8;
+    --color-boton-hover: #5B4DE8;
     --color-texto: #1a1a1a;
     --color-texto-secundario: #666;
     --color-texto-destacado: #1a6b8a;
